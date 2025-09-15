@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array Mapping & Sorting</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #6e4242;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #2d0a0a;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+    }
+    .card {
+      background: rgb(217, 207, 207);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,15);
+      width: 430px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: left;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1.7px solid #310909;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #29342c;
+      outline: none;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1;
+      margin: 5px;
+      padding: 10px 12px;
+      background: #787e79;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #302f45;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 5px solid #2b9348;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Array Map & Sort</h1>
+  <div class="card">
+    <label for="userArray">Enter numbers (comma separated):</label>
+    <input type="text" id="userArray" value="51, 49, 81, 7, 17, 38, 25">
+
+    <label for="operation">Choose operation:</label>
+    <select id="operation">
+      <option value="multiply">Multiply</option>
+      <option value="add">Add</option>
+      <option value="subtract">Subtract</option>
+      <option value="divide">Divide</option>
+    </select>
+
+    <label for="value">Enter value:</label>
+    <input type="number" id="value" value="2">
+
+    <div class="buttons">
+      <button onclick="mapArray()">Map</button>
+      <button onclick="sortAscending()">Sort Ascending</button>
+      <button onclick="sortDescending()">Sort Descending</button>
+    </div>
+
+    <div id="output">Enter numbers, choose an operation & value, then click Map.</div>
+  </div>
+
+  <script>
+    let numbers = [];
+    let mappedArray = [];
+
+    function getUserArray() {
+      let input = document.getElementById("userArray").value;
+      numbers = input.split(",").map(num => parseFloat(num.trim())).filter(num => !isNaN(num));
+    }
+
+    function formatNumber(num) {
+      return Number.isInteger(num) ? num : num.toFixed(2);
+    }
+
+    function mapArray() {
+      getUserArray();
+      let value = parseFloat(document.getElementById("value").value) || 0;
+      let operation = document.getElementById("operation").value;
+
+      if (operation === "divide" && value === 0) {
+        alert("Cannot divide by zero!");
+        return;
+      }
+
+      mappedArray = numbers.map(num => {
+        if (operation === "multiply") return num * value;
+        if (operation === "add") return num + value;
+        if (operation === "subtract") return num - value;
+        if (operation === "divide") return num / value;
+      });
+
+      document.getElementById("output").innerHTML = 
+        `<strong>Mapped Array (${operation} ${value}):</strong> [${mappedArray.map(formatNumber).join(", ")}]`;
+    }
+
+    function sortAscending() {
+      if (mappedArray.length === 0) {
+        alert("Please map the array first!");
+        return;
+      }
+      let ascending = [...mappedArray].sort((a, b) => a - b);
+      document.getElementById("output").innerHTML = 
+        `<strong>Ascending Order:</strong> [${ascending.map(formatNumber).join(", ")}]`;
+    }
+
+    function sortDescending() {
+      if (mappedArray.length === 0) {
+        alert("Please map the array first!");
+        return;
+      }
+      let descending = [...mappedArray].sort((a, b) => b - a);
+      document.getElementById("output").innerHTML = 
+        `<strong>Descending Order:</strong> [${descending.map(formatNumber).join(", ")}]`;
+    }
+  </script>
+
+</body>
+</html>
